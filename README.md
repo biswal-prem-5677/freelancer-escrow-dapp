@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/biswal-prem-5677/freelancer-escrow-dapp/main/assets/banner.svg" alt="FreelancerEscrow DApp" width="100%"/></p>
+
 # FreelancerEscrow — Decentralized Escrow DApp
 
 > Trustless freelance payments on Polygon. Lock funds, submit proof on IPFS, get paid automatically.
