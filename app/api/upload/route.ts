@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // Server-side only — these keys are NOT exposed to the browser
-const PINATA_API_KEY = process.env.PINATA_API_KEY || process.env.NEXT_PUBLIC_PINATA_API_KEY || "";
-const PINATA_SECRET = process.env.PINATA_SECRET_API_KEY || process.env.NEXT_PUBLIC_PINATA_SECRET_API_KEY || "";
+const PINATA_API_KEY = process.env.PINATA_API_KEY || "";
+const PINATA_SECRET = process.env.PINATA_SECRET_API_KEY || "";
 const PINATA_JWT = process.env.PINATA_JWT || "";
 
 const ALLOWED_TYPES = [
