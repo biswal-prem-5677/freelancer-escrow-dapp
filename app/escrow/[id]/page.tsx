@@ -27,6 +27,31 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+type TransactionFeedbackState = {
+  isSuccess: boolean;
+  error?: { message?: string } | null;
+};
+
+function useTransactionFeedback(
+  transaction: TransactionFeedbackState,
+  successMessage: string,
+  addToast: ReturnType<typeof useToast>["addToast"],
+  refetch: () => Promise<unknown>,
+) {
+  useEffect(() => {
+    if (transaction.isSuccess) {
+      addToast("success", successMessage);
+      void refetch();
+    }
+  }, [transaction.isSuccess, successMessage, addToast, refetch]);
+
+  useEffect(() => {
+    if (transaction.error) {
+      addToast("error", transaction.error.message?.split("\n")[0] ?? "Transaction failed");
+    }
+  }, [transaction.error, addToast]);
+}
+
 export default function EscrowDetailPage({
   params,
 }: {
@@ -54,29 +79,14 @@ export default function EscrowDetailPage({
   const [isUploading, setIsUploading] = useState(false);
   const [milestoneIndex, setMilestoneIndex] = useState<number | null>(null);
 
-  // Toast on success
-  const actions = [
-    { hook: approve, msg: "Work approved! Payment released." },
-    { hook: cancel, msg: "Escrow cancelled. Funds refunded." },
-    { hook: expire, msg: "Expired claim successful. Funds refunded." },
-    { hook: dispute, msg: "Dispute raised." },
-    { hook: submitWork, msg: "Work submitted!" },
-    { hook: submitMilestoneHook, msg: "Milestone submitted!" },
-    { hook: approveMilestoneHook, msg: "Milestone approved! Payment released." },
-  ];
-
-  for (const { hook, msg } of actions) {
-    useEffect(() => {
-      if (hook.isSuccess) {
-        addToast("success", msg);
-        refetch();
-      }
-    }, [hook.isSuccess]);
-
-    useEffect(() => {
-      if (hook.error) addToast("error", hook.error.message?.split("\n")[0] ?? "Transaction failed");
-    }, [hook.error]);
-  }
+  // Keep transaction feedback hooks at a stable, top-level call order.
+  useTransactionFeedback(approve, "Work approved! Payment released.", addToast, refetch);
+  useTransactionFeedback(cancel, "Escrow cancelled. Funds refunded.", addToast, refetch);
+  useTransactionFeedback(expire, "Expired claim successful. Funds refunded.", addToast, refetch);
+  useTransactionFeedback(dispute, "Dispute raised.", addToast, refetch);
+  useTransactionFeedback(submitWork, "Work submitted!", addToast, refetch);
+  useTransactionFeedback(submitMilestoneHook, "Milestone submitted!", addToast, refetch);
+  useTransactionFeedback(approveMilestoneHook, "Milestone approved! Payment released.", addToast, refetch);
 
   if (isLoading) {
     return (

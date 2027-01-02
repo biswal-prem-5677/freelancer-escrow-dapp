@@ -24,7 +24,6 @@ const config = createConfig({
 const queryClient = new QueryClient();
 
 export default function Web3Provider({ children }: { children: ReactNode }) {
-  console.log("PRIVY ENV:", process.env.NEXT_PUBLIC_PRIVY_APP_ID);
   return (
     <PrivyProvider
       appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID as string}
